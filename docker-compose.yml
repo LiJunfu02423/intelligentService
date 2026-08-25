@@ -1,0 +1,18 @@
+services:
+  mock-commerce:
+    build: .
+    command: uvicorn api.mock_commerce:app --host 0.0.0.0 --port 8010
+    ports:
+      - "8010:8010"
+
+  intelligent-server:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_BACKEND: fake
+      COMMERCE_BACKEND: http
+      COMMERCE_BASE_URL: http://mock-commerce:8010
+      COMMERCE_API_KEY: local-dev
+    depends_on:
+      - mock-commerce

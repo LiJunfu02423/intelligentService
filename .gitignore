@@ -1,0 +1,114 @@
+# ============================================================
+# intelligentServer .gitignore
+# Policy: keep source code (.py) + minimal runtime config only.
+# Ignore data files, evaluation results, reports, logs, DBs, caches.
+# ============================================================
+
+# ---------- Python bytecode & caches ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+sdist/
+wheels/
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ---------- Test / coverage / type-checker caches ----------
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+.nox/
+.tox/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.hypothesis/
+
+# ---------- Secrets / env (keep .env.example) ----------
+.env
+.env.local
+.env.*.local
+
+# ---------- Runtime stores (regenerable) ----------
+.chroma/
+.monitor/
+
+# ---------- SQLite databases (regenerable) ----------
+*.sqlite3
+*.db
+*.sqlite
+
+# ---------- Logs & run artifacts ----------
+*.log
+*.exit
+*.retry.log
+*.run.log
+
+# ---------- Evaluation outputs (results, not source) ----------
+evaluation/reports/
+evaluation/cases/
+evaluation/baselines/
+evaluation/checkpoints/
+
+# ---------- Generated outputs ----------
+outputs/
+
+# ---------- Data files (large / regenerable, not source) ----------
+data/
+knowledge_base/
+
+# ---------- Skill definitions (data/config, not .py source) ----------
+skills/
+
+# ---------- Project notes / status reports (not source code) ----------
+findings.md
+progress.md
+task_plan.md
+judge.json
+server.json
+
+# ---------- Documentation (excluded per "code only" preference) ----------
+docs/
+*.md
+README.md
+
+# ---------- IDE / editor ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ---------- OS artifacts ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Misc ----------
+*.tmp
+*.bak
+*.orig
